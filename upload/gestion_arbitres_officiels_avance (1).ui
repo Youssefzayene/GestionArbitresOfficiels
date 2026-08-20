@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GestionArbitresOfficiels</class>
+ <widget class="QWidget" name="GestionArbitresOfficiels">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width> <!-- Increased width for more tabs -->
+    <height>800</height> <!-- Increased height for more content -->
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Gestion des Arbitres et Officiels (Avancé)</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Global Styles */
+QWidget#GestionArbitresOfficiels {
+    background-color: #f8f9fa;
+    color: #343a40;
+    font-family: Segoe UI, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Tab Widget */
+QTabWidget::pane {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: white;
+    padding: 15px;
+}
+
+QTabBar::tab {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 12px 20px;
+    border: 1px solid #dee2e6;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-right: 2px;
+    font-weight: 600;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    border-bottom: 1px solid white;
+    color: #007bff;
+}
+
+QTabBar::tab:hover {
+    background-color: #ced4da;
+}
+
+/* Group Box */
+QGroupBox {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #495057;
+    background-color: #ffffff;
+    padding: 15px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 5px 10px;
+    margin-left: 10px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Labels */
+QLabel {
+    color: #495057;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+QLabel#labelStatTitle {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #007bff; /* Blue title */
+}
+
+/* Input Fields */
+QLineEdit, QDateEdit, QTimeEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background: white;
+    color: #495057;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+QLineEdit:focus, QDateEdit:focus, QTimeEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QTextEdit:focus {
+    border-color: #80bdff;
+    outline: 0;
+}
+
+/* Buttons */
+QPushButton {
+    border: 1px solid transparent;
+    padding: 10px 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    font-size: 14px;
+    min-height: 35px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+QPushButton:hover {
+    opacity: 0.9;
+}
+
+/* Specific Button Styles */
+QPushButton#buttonAjouterArbitre, QPushButton#buttonAssignerArbitre, QPushButton#buttonLancerAssignationAuto {
+    background-color: #28a745; /* Green */
+    color: white;
+    border-color: #28a745;
+}
+QPushButton#buttonAjouterArbitre:hover, QPushButton#buttonAssignerArbitre:hover, QPushButton#buttonLancerAssignationAuto:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+QPushButton#buttonModifierArbitre, QPushButton#buttonModifierAssignation {
+    background-color: #ffc107; /* Yellow */
+    color: #212529;
+    border-color: #ffc107;
+}
+QPushButton#buttonModifierArbitre:hover, QPushButton#buttonModifierAssignation:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+QPushButton#buttonSupprimerArbitre, QPushButton#buttonSupprimerAssignation {
+    background-color: #dc3545; /* Red */
+    color: white;
+    border-color: #dc3545;
+}
+QPushButton#buttonSupprimerArbitre:hover, QPushButton#buttonSupprimerAssignation:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+QPushButton#buttonAfficherDispo, QPushButton#buttonExporterListe, QPushButton#buttonGenererRapportPDF {
+    background-color: #17a2b8; /* Teal */
+    color: white;
+    border-color: #17a2b8;
+}
+QPushButton#buttonAfficherDispo:hover, QPushButton#buttonExporterListe:hover, QPushButton#buttonGenererRapportPDF:hover {
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+QPushButton#buttonRechercherArbitre, QPushButton#buttonRechercherAssignation, QPushButton#buttonFiltrerStats {
+    background-color: #007bff; /* Blue */
+    color: white;
+    border-color: #007bff;
+}
+QPushButton#buttonRechercherArbitre:hover, QPushButton#buttonRechercherAssignation:hover, QPushButton#buttonFiltrerStats:hover {
+    background-color: #0056b3;
+    border-color: #005cbf;
+}
+
+/* Table Widget */
+QTableWidget {
+    background-color: white;
+    color: #495057;
+    alternate-background-color: #f8f9fa;
+    gridline-color: #dee2e6;
+    selection-background-color: #007bff;
+    selection-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+}
+
+QTableWidget::item {
+    padding: 8px;
+}
+
+QHeaderView::section {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 10px;
+    font-weight: 600;
+    border: 1px solid #dee2e6;
+}
+
+QTableWidget::item:selected {
+    color: white;
+    background-color: #007bff;
+}
+
+/* ScrollBar */
+QScrollBar:vertical {
+    border: 1px solid #ced4da;
+    background: #f8f9fa;
+    width: 12px;
+    margin: 0px 0px 0px 0px;
+}
+QScrollBar::handle:vertical {
+    background: #adb5bd;
+    min-height: 20px;
+    border-radius: 6px;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+    background: none;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+QScrollBar:horizontal {
+    border: 1px solid #ced4da;
+    background: #f8f9fa;
+    height: 12px;
+    margin: 0px 0px 0px 0px;
+}
+QScrollBar::handle:horizontal {
+    background: #adb5bd;
+    min-width: 20px;
+    border-radius: 6px;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+    background: none;
+}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+/* Placeholder for Charts - Use QGraphicsView or a custom widget */
+QGraphicsView {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    background-color: #ffffff;
+}
+
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_Main">
+   <item>
+    <widget class="QTabWidget" name="tabWidgetArbitres">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+
+     <!-- Tab 1: Gestion des Arbitres (CRUD) -->
+     <widget class="QWidget" name="tabGestionArbitres">
+      <attribute name="title">
+       <string>Gestion Arbitres/Officiels</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_GestionArbitres">
+       <item>
+        <widget class="QSplitter" name="splitterArbitres">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <widget class="QGroupBox" name="groupBoxFormArbitre">
+          <property name="title">
+           <string>Ajouter/Modifier Arbitre/Officiel</string>
+          </property>
+          <layout class="QFormLayout" name="formLayoutArbitre">
+           <!-- Fields from previous version: ID, Nom, Naissance, Nationalité, Certification, Tel, Email, Dispo -->
+           <item row="0" column="0"><widget class="QLabel" name="labelArbitreID"><property name="text"><string>ID Arbitre:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLineEdit" name="lineEditArbitreID"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>ID généré automatiquement</string></property></widget></item>
+           <item row="1" column="0"><widget class="QLabel" name="labelNomArbitre"><property name="text"><string>Nom Complet:</string></property></widget></item>
+           <item row="1" column="1"><widget class="QLineEdit" name="lineEditNomArbitre"/></item>
+           <item row="2" column="0"><widget class="QLabel" name="labelDateNaissance"><property name="text"><string>Date Naissance:</string></property></widget></item>
+           <item row="2" column="1"><widget class="QDateEdit" name="dateEditDateNaissance"><property name="calendarPopup"><bool>true</bool></property></widget></item>
+           <item row="3" column="0"><widget class="QLabel" name="labelNationalite"><property name="text"><string>Nationalité:</string></property></widget></item>
+           <item row="3" column="1"><widget class="QLineEdit" name="lineEditNationalite"/></item>
+           <item row="4" column="0"><widget class="QLabel" name="labelCertification"><property name="text"><string>Certification:</string></property></widget></item>
+           <item row="4" column="1"><widget class="QComboBox" name="comboBoxCertification"><item><property name="text"><string>FIFA</string></property></item><item><property name="text"><string>UEFA Cat 1</string></property></item><item><property name="text"><string>UEFA Cat 2</string></property></item><item><property name="text"><string>National A</string></property></item><item><property name="text"><string>National B</string></property></item><item><property name="text"><string>Officiel (4ème, VAR, etc.)</string></property></item></widget></item>
+           <item row="5" column="0"><widget class="QLabel" name="labelTelephone"><property name="text"><string>Téléphone:</string></property></widget></item>
+           <item row="5" column="1"><widget class="QLineEdit" name="lineEditTelephone"/></item>
+           <item row="6" column="0"><widget class="QLabel" name="labelEmail"><property name="text"><string>Email:</string></property></widget></item>
+           <item row="6" column="1"><widget class="QLineEdit" name="lineEditEmail"/></item>
+           <item row="7" column="0"><widget class="QLabel" name="labelDisponibilite"><property name="text"><string>Disponibilité:</string></property></widget></item>
+           <item row="7" column="1"><widget class="QComboBox" name="comboBoxDisponibilite"><item><property name="text"><string>Disponible</string></property></item><item><property name="text"><string>Indisponible</string></property></item><item><property name="text"><string>En congé</string></property></item></widget></item>
+           <item row="8" column="0" colspan="2">
+            <layout class="QHBoxLayout" name="horizontalLayoutArbitreButtons">
+             <item><widget class="QPushButton" name="buttonAjouterArbitre"><property name="text"><string>Ajouter</string></property></widget></item>
+             <item><widget class="QPushButton" name="buttonModifierArbitre"><property name="text"><string>Modifier</string></property></widget></item>
+             <item><widget class="QPushButton" name="buttonSupprimerArbitre"><property name="text"><string>Supprimer</string></property></widget></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupBoxListeArbitres">
+          <property name="title">
+           <string>Liste des Arbitres/Officiels</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayoutListeArbitres">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayoutRechercheArbitre">
+             <item><widget class="QLineEdit" name="lineEditRechercheArbitre"><property name="placeholderText"><string>Rechercher par Nom, ID, Certification...</string></property></widget></item>
+             <item><widget class="QPushButton" name="buttonRechercherArbitre"><property name="text"><string>Rechercher</string></property></widget></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableArbitres">
+             <property name="alternatingRowColors"><bool>true</bool></property>
+             <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+             <column><property name="text"><string>ID</string></property></column>
+             <column><property name="text"><string>Nom Complet</string></property></column>
+             <column><property name="text"><string>Certification</string></property></column>
+             <column><property name="text"><string>Nationalité</string></property></column>
+             <column><property name="text"><string>Téléphone</string></property></column>
+             <column><property name="text"><string>Email</string></property></column>
+             <column><property name="text"><string>Disponibilité</string></property></column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Tab 2: Assignations (Manual & Auto) -->
+     <widget class="QWidget" name="tabAssignations">
+      <attribute name="title">
+       <string>Assignations aux Matchs</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_Assignations">
+       <item>
+        <widget class="QSplitter" name="splitterAssignations">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <widget class="QGroupBox" name="groupBoxFormAssignation">
+          <property name="title">
+           <string>Assignation Manuelle</string>
+          </property>
+          <layout class="QFormLayout" name="formLayoutAssignation">
+           <!-- Fields from previous version: Assign ID, Match ID, Arbitre ID, Role, Date -->
+           <item row="0" column="0"><widget class="QLabel" name="labelAssignationID"><property name="text"><string>ID Assignation:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLineEdit" name="lineEditAssignationID"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>ID généré automatiquement</string></property></widget></item>
+           <item row="1" column="0"><widget class="QLabel" name="labelAssignMatchID"><property name="text"><string>Match ID:</string></property></widget></item>
+           <item row="1" column="1"><widget class="QComboBox" name="comboBoxAssignMatchID"/> <!-- Changed to ComboBox -->
+           </item>
+           <item row="2" column="0"><widget class="QLabel" name="labelAssignArbitreID"><property name="text"><string>Arbitre/Officiel ID:</string></property></widget></item>
+           <item row="2" column="1"><widget class="QComboBox" name="comboBoxAssignArbitreID"/> <!-- Changed to ComboBox -->
+           </item>
+           <item row="3" column="0"><widget class="QLabel" name="labelRoleArbitre"><property name="text"><string>Rôle:</string></property></widget></item>
+           <item row="3" column="1"><widget class="QComboBox" name="comboBoxRoleArbitre"><item><property name="text"><string>Arbitre Principal</string></property></item><item><property name="text"><string>Arbitre Assistant 1</string></property></item><item><property name="text"><string>Arbitre Assistant 2</string></property></item><item><property name="text"><string>Quatrième Officiel</string></property></item><item><property name="text"><string>Arbitre Vidéo (VAR)</string></property></item><item><property name="text"><string>Assistant VAR (AVAR)</string></property></item><item><property name="text"><string>Observateur</string></property></item></widget></item>
+           <item row="4" column="0"><widget class="QLabel" name="labelDateAssignation"><property name="text"><string>Date Assignation:</string></property></widget></item>
+           <item row="4" column="1"><widget class="QDateEdit" name="dateEditDateAssignation"><property name="calendarPopup"><bool>true</bool></property><property name="readOnly"><bool>true</bool></property></widget></item>
+           <item row="5" column="0" colspan="2">
+            <layout class="QHBoxLayout" name="horizontalLayoutAssignationButtons">
+             <item><widget class="QPushButton" name="buttonAssignerArbitre"><property name="text"><string>Assigner</string></property></widget></item>
+             <item><widget class="QPushButton" name="buttonModifierAssignation"><property name="text"><string>Modifier</string></property></widget></item>
+             <item><widget class="QPushButton" name="buttonSupprimerAssignation"><property name="text"><string>Retirer</string></property></widget></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupBoxListeAssignations">
+          <property name="title">
+           <string>Liste des Assignations</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayoutListeAssignations">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayoutRechercheAssignation">
+             <item><widget class="QLineEdit" name="lineEditRechercheAssignation"><property name="placeholderText"><string>Rechercher par Match ID, Arbitre ID, Rôle...</string></property></widget></item>
+             <item><widget class="QPushButton" name="buttonRechercherAssignation"><property name="text"><string>Rechercher</string></property></widget></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableAssignations">
+             <property name="alternatingRowColors"><bool>true</bool></property>
+             <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+             <column><property name="text"><string>ID Assign.</string></property></column>
+             <column><property name="text"><string>Match ID</string></property></column>
+             <column><property name="text"><string>Arbitre ID</string></property></column>
+             <column><property name="text"><string>Nom Arbitre</string></property></column>
+             <column><property name="text"><string>Rôle</string></property></column>
+             <column><property name="text"><string>Date Match</string></property></column>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="groupBoxAssignationAuto">
+             <property name="title">
+              <string>Assignation Automatique</string>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_AssignAuto">
+              <item>
+               <widget class="QLabel" name="labelAssignAutoInfo">
+                <property name="text">
+                 <string>Lancer l'assignation auto pour les matchs sélectionnés/à venir :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="buttonLancerAssignationAuto">
+                <property name="text">
+                 <string>Lancer Assignation Auto</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Tab 3: Performances & Statistiques -->
+     <widget class="QWidget" name="tabPerformancesStats">
+      <attribute name="title">
+       <string>Performances &amp; Statistiques</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_PerfStats">
+       <item>
+        <widget class="QGroupBox" name="groupBoxFiltresStats">
+         <property name="title">
+          <string>Filtres</string>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_Filtres">
+          <item>
+           <widget class="QLabel" name="labelFiltreArbitre">
+            <property name="text">
+             <string>Arbitre/Officiel:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboBoxFiltreArbitre"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelFiltreMatch">
+            <property name="text">
+             <string>Match ID:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboBoxFiltreMatch"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelFiltreDateDebut">
+            <property name="text">
+             <string>Du:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="dateEditFiltreDebut">
+            <property name="calendarPopup"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelFiltreDateFin">
+            <property name="text">
+             <string>Au:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="dateEditFiltreFin">
+            <property name="calendarPopup"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="buttonFiltrerStats">
+            <property name="text">
+             <string>Filtrer</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSplitter" name="splitterStats">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <widget class="QGroupBox" name="groupBoxStatsPerformances">
+          <property name="title">
+           <string>Performances par Match</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_StatsPerf">
+           <item>
+            <widget class="QTableWidget" name="tableStatsPerformances">
+             <property name="alternatingRowColors"><bool>true</bool></property>
+             <column><property name="text"><string>Match ID</string></property></column>
+             <column><property name="text"><string>Arbitre ID</string></property></column>
+             <column><property name="text"><string>Nom Arbitre</string></property></column>
+             <column><property name="text"><string>Fautes Sifflées</string></property></column>
+             <column><property name="text"><string>Cartons Jaunes</string></property></column>
+             <column><property name="text"><string>Cartons Rouges</string></property></column>
+             <column><property name="text"><string>Penaltys Accordés</string></property></column>
+             <column><property name="text"><string>Hors-Jeu Signalés</string></property></column>
+             <!-- Add more relevant performance metrics -->
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QGroupBox" name="groupBoxStatsGraphiques">
+          <property name="title">
+           <string>Visualisation des Statistiques</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_Graphiques">
+           <item>
+            <widget class="QLabel" name="labelGraphPlaceholder">
+             <property name="text">
+              <string>Zone réservée pour les graphiques de performance (ex: fautes/match, cartons/arbitre). Utiliser QGraphicsView ou une librairie de graphiques.</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGraphicsView" name="graphicsViewStats"/> <!-- Placeholder for charts -->
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Tab 4: Rapports -->
+     <widget class="QWidget" name="tabRapports">
+      <attribute name="title">
+       <string>Rapports</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_Rapports">
+       <item>
+        <widget class="QGroupBox" name="groupBoxGenerationRapport">
+         <property name="title">
+          <string>Génération de Fiches d'Arbitrage et Rapports PDF</string>
+         </property>
+         <layout class="QFormLayout" name="formLayoutRapport">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelRapportMatchID">
+            <property name="text">
+             <string>Sélectionner Match ID:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="comboBoxRapportMatchID"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelRapportArbitreID">
+            <property name="text">
+             <string>Sélectionner Arbitre (Optionnel):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="comboBoxRapportArbitreID"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelTypeRapport">
+            <property name="text">
+             <string>Type de Rapport:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="comboBoxTypeRapport">
+            <item><property name="text"><string>Fiche d'Arbitrage Match</string></property></item>
+            <item><property name="text"><string>Rapport de Performance Arbitre</string></property></item>
+            <item><property name="text"><string>Statistiques Globales</string></property></item>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QPushButton" name="buttonGenererRapportPDF">
+            <property name="text">
+             <string>Générer Rapport PDF</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBoxListeRapports">
+         <property name="title">
+          <string>Rapports Générés</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_ListeRapports">
+          <item>
+           <widget class="QListWidget" name="listWidgetRapports"/> <!-- To list generated PDF files -->
+          </item>
+          <item>
+           <widget class="QLabel" name="labelRapportInfo">
+            <property name="text">
+             <string>Double-cliquez sur un rapport pour l'ouvrir.</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
